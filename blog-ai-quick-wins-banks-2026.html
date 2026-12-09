@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Three AI Quick Wins for Banks in 2026 — DeployReady</title>
+<meta name="description" content="Three AI use cases banks can deploy in 2026 without rebuilding their model risk function first. Document intelligence, compliance copilot, and wealth advisor briefings."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:1.5rem;flex-wrap:wrap;gap:8px}
+.toolbar-hint{font-size:13px;color:var(--color-text-secondary);display:flex;align-items:center;gap:6px}
+.toolbar-actions{display:flex;align-items:center;gap:6px}
+.toolbar-actions button{font-size:13px;padding:5px 10px;cursor:pointer;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);display:flex;align-items:center;gap:5px}
+.toolbar-actions button:hover{background:var(--color-background-secondary)}
+.toolbar-actions .sep{width:0.5px;height:20px;background:var(--color-border-tertiary)}
+.toolbar-actions .dl-btn{background:var(--color-background-primary);border-color:var(--color-border-primary);font-weight:500}
+[contenteditable="true"]:hover{outline:1.5px dashed #93c5fd;border-radius:3px;cursor:text}
+[contenteditable="true"]:focus{outline:2px solid #3b82f6;border-radius:3px}
+[contenteditable="false"],[contenteditable="false"]:hover,[contenteditable="false"]:focus{outline:none!important;cursor:default}
+:root{--navy:#0f1923;--navy2:#1a2535;--navy3:#243044;--slate:#4a5568;--muted:#718096;--border:#e2e8f0;--page:#fafaf8;--card:#ffffff;--body:#374151;--green:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;--yellow:#ca8a04;--yellow-bg:#fefce8;--yellow-border:#fde68a;--orange:#ea580c;--orange-bg:#fff7ed;--orange-border:#fed7aa;--red:#b91c1c;--red-bg:#fef2f2;--red-border:#fecaca;--purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;--teal:#0f766e;--teal-bg:#f0fdfa;--teal-border:#99f6e4}
+.aw{max-width:800px;margin:0 auto;font-family:'DM Sans',sans-serif;color:#1a202c;line-height:1.7;font-size:15px}
+.hero{background:var(--navy);color:#fff;padding:3.5rem 2rem 3rem;margin-bottom:3rem;border-radius:12px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-80px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,0.05);pointer-events:none}
+.hero-tag{font-size:11px;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;color:#64748b;margin-bottom:1.2rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.5vw,2.3rem);font-weight:800;line-height:1.2;margin-bottom:1.2rem;max-width:640px;color:#f8fafc}
+.hero-sub{font-size:1rem;color:#94a3b8;max-width:540px;line-height:1.75;margin-bottom:1.8rem}
+.byline{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,0.08)}
+.byline-author{display:flex;align-items:center;gap:10px}
+.byline-avatar{width:36px;height:36px;border-radius:50%;background:#334155;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#cbd5e1;flex-shrink:0}
+.byline-name{font-size:13.5px;font-weight:500;color:#e2e8f0}
+.byline-date{font-size:12px;color:#64748b;margin-top:1px}
+.byline-meta{display:flex;gap:1.5rem;font-size:11.5px;color:#475569;margin-left:auto;flex-wrap:wrap}
+.lead{font-size:1.05rem;color:var(--slate);line-height:1.85;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border)}
+h2.ah{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin:2.5rem 0 0.9rem;line-height:1.25}
+p.ap{margin-bottom:1rem;color:var(--body);line-height:1.8}
+.divider{height:1px;background:var(--border);margin:2.5rem 0}
+.risk-bar{display:flex;gap:3px;border-radius:8px;overflow:hidden;height:9px;margin:1.8rem 0 0.4rem}
+.risk-bar div{flex:1}
+.rb-g{background:#16a34a}.rb-y{background:#ca8a04}.rb-o{background:#ea580c}.rb-r{background:#dc2626}.rb-dr{background:#7f1d1d}
+.risk-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:1.8rem}
+.tier-grid{display:grid;gap:1.1rem;margin:1.5rem 0}
+.tc{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem;border-left:4px solid}
+.tc-g{border-left-color:#16a34a}.tc-y{border-left-color:#ca8a04}.tc-o{border-left-color:#ea580c}.tc-a{border-left-color:#d97706}.tc-r{border-left-color:#dc2626}.tc-dr{border-left-color:#7f1d1d}.tc-t{border-left-color:#0f766e}.tc-p{border-left-color:#7c3aed}
+.th{display:flex;align-items:center;gap:9px;margin-bottom:0.7rem;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.bg{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.by{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-border)}
+.bo{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-border)}
+.br{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.bt{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-border)}
+.bp{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.tn{font-size:.95rem;font-weight:500;color:var(--navy)}
+.tctrl{font-size:11.5px;color:var(--muted);margin-bottom:0.6rem;font-style:italic}
+.tdesc{font-size:13.5px;color:var(--body);line-height:1.7;margin-bottom:0.8rem}
+.tex{font-size:12px;color:var(--muted);line-height:1.6;margin-top:0.4rem}
+.code-block{background:#0f1923;border-radius:8px;padding:.9rem 1.1rem;margin:.6rem 0;overflow-x:auto}
+.code-block pre{font-family:'Source Code Pro',monospace;font-size:12px;color:#e2e8f0;line-height:1.75;white-space:pre}
+.kw{color:#93c5fd}.fn{color:#6ee7b7}.str{color:#fde68a}.cm{color:#475569}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.ic{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:.9rem 1.1rem}
+.il{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:.5rem}
+.iv{font-size:13px;color:var(--body);line-height:1.65}
+.arch{background:var(--navy);border-radius:12px;padding:1.8rem;margin:1.8rem 0;overflow-x:auto}
+.arch-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#475569;margin-bottom:1.2rem}
+.arch-pipe{display:flex;align-items:center;gap:5px;min-width:600px;flex-wrap:nowrap}
+.ab{background:var(--navy3);border:0.5px solid rgba(255,255,255,.1);border-radius:8px;padding:.45rem .8rem;font-size:12px;font-weight:500;color:#e2e8f0;white-space:nowrap;line-height:1.4}
+.ab small{display:block;font-size:10px;color:#64748b;font-weight:400;margin-top:1px}
+.aa{font-size:13px;color:#334155;padding:0 1px}
+.arch-leg{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.06)}
+.arch-leg span{font-size:11.5px;color:#64748b}
+.callout{background:var(--navy2);border-radius:12px;padding:1.4rem 1.6rem;margin:2rem 0}
+.cl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#475569;margin-bottom:.5rem}
+.callout p{color:#94a3b8;font-size:.9rem;line-height:1.75;margin-bottom:0}
+.checklist{list-style:none;padding:0;margin:1rem 0}
+.checklist li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--body);padding:7px 0;border-bottom:.5px solid var(--border)}
+.checklist li:last-child{border-bottom:none}
+.ck{color:#16a34a;flex-shrink:0;margin-top:2px}
+.flow{display:flex;flex-direction:column;margin:1.3rem 0}
+.fs{display:flex;align-items:stretch}
+.fl{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0}
+.fd{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.fc{width:1px;background:var(--border);flex:1;margin:3px 0}
+.fcon{padding:0 0 1.2rem .9rem;flex:1}
+.ft{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.fx{font-size:13px;color:var(--muted);line-height:1.7}
+.conclusion{background:var(--navy);border-radius:14px;padding:2.5rem;margin:3rem 0 0;text-align:center}
+.conclusion h2{font-family:'Playfair Display',serif;color:#f8fafc;margin:0 0 1rem;font-size:1.6rem}
+.conclusion p{color:#94a3b8;max-width:560px;margin:0 auto;font-size:.93rem;line-height:1.8}
+.cf{margin-top:1.4rem;font-size:12px;color:#334155}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}.byline-meta{display:none}}
+</style>
+</head>
+<body style="background:var(--page);padding:2rem 1rem 4rem;">
+<div class="aw" id="article-root">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Banking · AI Implementation · Regulatory Strategy</div>
+  <h1>Three AI Quick Wins for Banks in 2026</h1>
+  <div class="hero-sub">Most banks know they need to do something with AI. The harder question is where to start without overcommitting before the regulatory frame fully sets.</div>
+  <div class="byline">
+    <div class="byline-author">
+      <div class="byline-avatar">DR</div>
+      <div>
+        <div class="byline-name">DeployReady Editorial</div>
+        <div class="byline-date">May 31, 2026</div>
+      </div>
+    </div>
+    <div class="byline-meta">
+      <span>10 min read</span>
+      <span>BFSI · Implementation</span>
+    </div>
+  </div>
+</div>
+
+<!-- LEAD -->
+<p class="lead">Supervisory posture has clarified in 2026. The OCC's Spring 2026 Semiannual Risk Perspective supports responsible innovation through GenAI and agentic AI as a means of modernising the financial system. The underlying posture — innovation encouraged, human-in-the-loop expected, audit trails required — is consistent with what supervisors in the UK, EU, Singapore, and Australia have published in parallel. The intent-to-execution gap, however, remains wide. Deloitte's 2026 Banking and Capital Markets Outlook finds most AI initiatives still stuck in isolated proofs of concept. What survives the gap is sequencing.</p>
+
+<!-- LANDSCAPE -->
+<h2 class="ah">The broader landscape</h2>
+<p class="ap">The headline list of AI use cases in banking and financial services in 2026 includes customer-facing chatbots, call centre agent assist, AML monitoring and SAR drafting, fraud detection copilots, KYC and onboarding automation, document intelligence for loan operations, credit underwriting copilots, internal compliance and policy Q&A, regulatory change scanning, marketing personalisation, wealth management briefings, collections agents, and legacy core modernisation assistants.</p>
+<p class="ap">Most create real value. Only a subset clear the quick-win bar: mature vendor ecosystem, human-in-the-loop by default, audit-trail native, low data-preparation cost, and defensibility under existing model risk expectations by analogy. Three meet all five criteria.</p>
+
+<!-- QUICK WIN CRITERIA CALLOUT -->
+<div class="callout">
+  <div class="cl">The Quick-Win Bar</div>
+  <p>To qualify: mature vendor ecosystem · human-in-the-loop by default · audit-trail native · low data-preparation cost · defensible under existing model risk expectations by analogy. All five must hold.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- WIN 1 -->
+<h2 class="ah">1. Document intelligence for loan operations</h2>
+<p class="ap">The combination of optical character recognition and large language models has matured into table stakes for loan operations. Tax returns, financial statements, leases, insurance certificates, and entity documents can be extracted into structured fields with consistent accuracy. The underwriter or processor reviews the structured output before any decision is made.</p>
+<p class="ap">The labour lift is direct. Back-office time spent rekeying and reconciling moves from hours per file to minutes. The risk surface stays bounded because the AI output is structured data, not a credit recommendation.</p>
+
+<div class="two-col">
+  <div class="ic"><div class="il">Risk surface</div><div class="iv">Structured extraction output, not a credit recommendation. Human approval step preserved throughout.</div></div>
+  <div class="ic"><div class="il">Audit trail</div><div class="iv">Source document → extracted field → confidence score → human edit. Native to most vendor platforms.</div></div>
+</div>
+
+<p class="ap">Validation by analogy under SR 26-2 and its equivalents in other jurisdictions is manageable because the model scope is narrow. The audit trail is native to most vendor platforms, not a retrofit requirement.</p>
+
+<div class="divider"></div>
+
+<!-- WIN 2 -->
+<h2 class="ah">2. Compliance intelligence copilot</h2>
+<p class="ap">This is an end-to-end version of two use cases most institutions evaluate separately. The inward-facing surface is a policy Q&A copilot grounded on the bank's policy library, procedures manual, product disclosures, and prior compliance interpretations. Frontline staff ask questions in plain English and receive cited answers from the bank's own corpus.</p>
+<p class="ap">The outward-facing surface is a regulatory change agent that monitors supervisory feeds — federal register publications, central bank circulars, regulator bulletins, enforcement actions — filtered for relevance to the bank's footprint and product mix.</p>
+
+<div class="flow">
+  <div class="fs">
+    <div class="fl"><div class="fd" style="background:#b91c1c"></div><div class="fc"></div></div>
+    <div class="fcon"><div class="ft">New agency notice lands in morning digest</div><div class="fx">Regulatory change agent monitors and filters for institutional relevance.</div></div>
+  </div>
+  <div class="fs">
+    <div class="fl"><div class="fd" style="background:#b91c1c"></div><div class="fc"></div></div>
+    <div class="fcon"><div class="ft">Impacted policy section identified automatically</div><div class="fx">Mapped against the bank's policy library and product mix.</div></div>
+  </div>
+  <div class="fs">
+    <div class="fl"><div class="fd" style="background:#b91c1c"></div><div class="fc"></div></div>
+    <div class="fcon"><div class="ft">Proposed redline drafted for compliance officer review</div><div class="fx">Output stays internal advisory. Regulatory exposure remains low while operational lift compounds.</div></div>
+  </div>
+  <div class="fs">
+    <div class="fl"><div class="fd" style="background:#16a34a"></div></div>
+    <div class="fcon"><div class="ft">Human review and approval</div><div class="fx">Compliance officer reviews, edits, and approves before any policy change takes effect.</div></div>
+  </div>
+</div>
+
+<p class="ap">The Cyber Risk Institute's Financial Services AI Risk Management Framework, released February 2026, provides a NIST-aligned control set of 230 Control Objectives to govern this workflow. Output stays internal advisory throughout, which keeps regulatory exposure low while the operational lift compounds across compliance, legal, audit, and frontline staff.</p>
+
+<div class="divider"></div>
+
+<!-- WIN 3 -->
+<h2 class="ah">3. Wealth management advisor briefings</h2>
+<p class="ap">For institutions with trust, private banking, or brokerage divisions, AI-generated client briefings are a defensible third surface. The advisor opens an AI-prepared brief before a client meeting that consolidates recent CRM interactions, life events flagged in prior notes, portfolio performance, transactions, and relevant market moves. Prep time moves from 30 to 45 minutes of manual assembly to 5 to 10 minutes of review.</p>
+
+<div class="tc tc-r">
+  <div class="th"><span class="badge br">Critical boundary</span><span class="tn">Advisor prep, not advice generation</span></div>
+  <div class="tdesc">The moment AI-drafted language is used verbatim with a client, the institution steps into suitability, marketing, and conduct rules: Reg BI and FINRA Rule 2210 in the US, MiFID II and the FCA Consumer Duty in Europe. The output is preparation material, reviewed and owned by the advisor before any client interaction.</div>
+</div>
+
+<p class="ap" style="margin-top:1.2rem">Within the advisor-prep frame, vendor maturity is high — Salesforce Financial Services Cloud, Microsoft Copilot for Wealth, and the Morgan Stanley GPT-4 deployment are the reference implementations. The audit trail is straightforward and the productivity gain shows up inside one quarter.</p>
+
+<div class="divider"></div>
+
+<!-- WHAT TIES THEM TOGETHER -->
+<h2 class="ah">What ties the three together</h2>
+<p class="ap">These are not the highest-value AI use cases available to a bank in 2026. They are the ones an institution can deploy this year without rebuilding its model risk function first. Each preserves human-in-the-loop as supervisors across major markets expect. Each generates the decision-log audit trail that FINRA's 2026 Regulatory Oversight Report, the FS AI RMF, and parallel frameworks under the EU AI Act and the UK FCA's AI work will look for.</p>
+
+<ul class="checklist">
+  <li><span class="ck">✓</span>Mature vendor ecosystem — no bespoke build required</li>
+  <li><span class="ck">✓</span>Human-in-the-loop by default — preserved, not bolted on</li>
+  <li><span class="ck">✓</span>Audit-trail native — not a retrofit requirement</li>
+  <li><span class="ck">✓</span>Low data-preparation cost — existing corpora sufficient</li>
+  <li><span class="ck">✓</span>Defensible by analogy under existing model risk frameworks</li>
+</ul>
+
+<p class="ap">Banks of any size and any market can substitute equivalent use cases. Where all five criteria hold, the quick win is real. Where one is missing, the initiative is not, regardless of the vendor's pitch.</p>
+
+<!-- CONCLUSION -->
+<div class="conclusion">
+  <h2>Start small. Finish it. Audit it.</h2>
+  <p>The banks that capture the AI upside in this cycle will not be the ones with the most ambitious roadmaps. They will be the ones that started, finished, and audited the smallest defensible deployment first.</p>
+  <div class="cf">DeployReady · <a href="index.html" style="color:#475569;text-decoration:none">deployready.ai</a></div>
+</div>
+
+<!-- SOURCES -->
+<div class="divider"></div>
+<h2 class="ah" style="font-size:1.1rem;margin-top:1.5rem">Sources</h2>
+<ul style="list-style:none;padding:0;margin-top:0.8rem">
+  <li style="padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--muted)"><a href="https://www.occ.gov/publications-and-resources/publications/semiannual-risk-perspective/files/pub-semiannual-risk-perspective-spring-2026.pdf" target="_blank" style="color:var(--navy);text-decoration:none">OCC Spring 2026 Semiannual Risk Perspective</a></li>
+  <li style="padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--muted)"><a href="https://www.federalreserve.gov/newsevents/speech/bowman20260501a.htm" target="_blank" style="color:var(--navy);text-decoration:none">Vice Chair Bowman remarks at FSOC AI Roundtable, May 1, 2026</a></li>
+  <li style="padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--muted)"><a href="https://www.deloitte.com/us/en/insights/industry/financial-services/financial-services-industry-outlooks/banking-industry-outlook.html" target="_blank" style="color:var(--navy);text-decoration:none">Deloitte 2026 Banking and Capital Markets Outlook</a></li>
+  <li style="padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--muted)"><a href="https://cyberriskinstitute.org/artificial-intelligence-risk-management/" target="_blank" style="color:var(--navy);text-decoration:none">Cyber Risk Institute Financial Services AI Risk Management Framework</a></li>
+  <li style="padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--muted)"><a href="https://www.finra.org/sites/default/files/2025-12/2026-annual-regulatory-oversight-report.pdf" target="_blank" style="color:var(--navy);text-decoration:none">FINRA 2026 Annual Regulatory Oversight Report</a></li>
+  <li style="padding:6px 0;font-size:13px;color:var(--muted)"><a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm" target="_blank" style="color:var(--navy);text-decoration:none">SR 26-2 Federal Reserve</a></li>
+</ul>
+
+</div><!-- end .aw -->
+</body>
+</html>

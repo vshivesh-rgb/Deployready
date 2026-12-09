@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deployment Radar: Enterprise AI Implementation News, Curated Daily | DeployReady</title>
+<meta name="description" content="Curated enterprise AI implementation news, governance updates and production case studies, scored for relevance and distilled into a two-line DeployReady Take. Updated daily."/>
+<link rel="canonical" href="https://deployready.ai/radar/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://deployready.ai/radar/"/>
+<meta property="og:title" content="Deployment Radar | DeployReady"/>
+<meta property="og:description" content="Production AI intelligence for enterprise leaders, curated daily."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/radar/" aria-current="page">Radar</a></li>
+    <li><a href="/blueprints/">Blueprints</a></li>
+    <li><a href="/#readiness-meter">Readiness Meter</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#brief">Get the Weekly Brief</a>
+</nav>
+
+<header class="page-hero" id="brief">
+  <div class="container">
+    <span class="eyebrow">Deployment Radar</span>
+    <h1>Production AI intelligence, <em>curated daily.</em></h1>
+    <p class="lede">Enterprise AI implementation news, governance updates and production case studies. Each item is scored for relevance and distilled into a two-line DeployReady Take.</p>
+    <p class="meta" id="feedMeta">Refreshed every morning</p>
+    <form class="nl-bar" data-newsletter data-source="radar" novalidate>
+      <div class="nl-row">
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="email" name="email" placeholder="you@company.com" required aria-label="Work email" autocomplete="email"/>
+        <button type="submit">Get the Weekly Deployment Brief</button>
+      </div>
+      <div class="nl-msg" role="status"></div>
+      <div class="nl-note">The week's top Radar items and what they mean for your roadmap, every week.</div>
+    </form>
+  </div>
+</header>
+
+<div class="radar-controls">
+  <div class="container">
+    <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search" placeholder="Search the Radar…" aria-label="Search the Radar"/>
+    </label>
+  </div>
+</div>
+
+<main class="radar-body">
+  <div class="container">
+    <aside class="featured" id="featured" hidden></aside>
+    <div class="feed" id="feed" aria-live="polite"><div class="empty"><p>Loading the Radar…</p></div></div>
+    <div class="more" id="more" hidden><button class="btn-outline" type="button">Show more</button></div>
+  </div>
+</main>
+
+<section class="method" id="method">
+  <div class="container method-grid">
+    <div>
+      <span class="eyebrow">Methodology</span>
+      <h2>How the Radar works</h2>
+    </div>
+    <ol>
+      <li><strong>Collect</strong>Every morning we pull new posts from engineering blogs and industry news: AWS Machine Learning, NVIDIA Technical, Anthropic, LangChain, Hugging Face and VentureBeat AI.</li>
+      <li><strong>Score</strong>An AI model rates each article from 1 to 10 for relevance to enterprise deployment and governance, and filters out consumer hype.</li>
+      <li><strong>Keep the best</strong>Only articles scoring 7 or above make the Radar. Each is tagged to one of four categories.</li>
+      <li><strong>Add the Take</strong>Each item gets a two-sentence DeployReady Take on what it means in practice. The Take is AI-generated, so always read the original before you act on it.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>The Pilot-to-Production Playbook &amp; Radar for enterprise AI.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/radar/">Deployment Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/#readiness-meter">Readiness Meter</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+        <li><a href="/ask/">Ask DeployReady</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/radar.js" defer></script>
+</body>
+</html>

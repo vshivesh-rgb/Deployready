@@ -1,52 +1,60 @@
 # DeployReady
 
-The site presents the company’s proposition, assessment pages, legal pages, and conversion paths for adoption services.
+**The Pilot-to-Production Playbook & Radar**: an enterprise AI implementation publication and toolkit brand at `deployready.ai`. It's a static site on GitHub Pages, with one automated content pipeline.
 
-## Overview
+## Structure
 
-This project is a lightweight static website built with plain HTML, CSS, and JavaScript. There is no frontend framework, package install, or build step required. It is intended to be hosted as a static site, with GitHub Pages or any other static hosting provider.
+| Path | What it is |
+|---|---|
+| `index.html` | Homepage: hero and newsletter, stats, 8-stage architecture, blueprints, toolkit preview, Readiness Meter, FAQ |
+| `radar/` | Deployment Radar: a filterable feed rendered from `public/data/feed.json` |
+| `blueprints/` | Blueprints hub + 6 reference architectures (**generated**) |
+| `ask/` | Ask DeployReady: free question form; selected answers go in the Weekly Brief (**generated**) |
+| `toolkits/` | Digital toolkit storefront |
+| `assessment.html` | 15-question, 9-pillar Readiness Meter (compiled React bundle) |
+| `assets/js/config.js` | **Site settings**: newsletter webhook, checkout URL, featured Radar banner |
+| `assets/js/site.js` | Nav, newsletter forms, checkout buttons |
+| `assets/js/radar.js` | Radar rendering, filters, search |
+| `assets/js/legacy-demos.js` | Animated workflow demos (moved from the homepage, for blueprint pages) |
+| `assets/css/brand.css` | Shared styles for sub-pages (same tokens as `index.html`) |
+| `public/data/feed.json` | Radar data, written by the pipeline |
+| `scripts/blueprints_data.py` | **Blueprint content**: edit here |
+| `scripts/build_pages.py` | Generates `blueprints/`, `ask/`, the homepage blueprint and review blocks, and `sitemap.xml` |
+| `scripts/update_feed.py` | Radar pipeline: RSS, then Claude scoring, then merge |
+| `.github/workflows/daily-feed.yml` | Runs the pipeline daily at 11:00 UTC and commits to `main` |
 
-The custom domain is already configured in the repository via the `CNAME` file:
+## Setup checklist
 
-- `deployready.ai`
+1. **Anthropic API key.** In the repo, go to Settings → Secrets and variables → Actions and add the secret `ANTHROPIC_API_KEY`. Optionally add a *variable* `RADAR_MODEL` to override the default model (`claude-haiku-5-5`).
+2. **First Radar run.** Go to Actions → Daily Deployment Radar → Run workflow. After that it runs every day at 11:00 UTC.
+3. **Newsletter.** Set `newsletterEndpoint` in `assets/js/config.js` to your email platform's webhook. Until you do, signups arrive by email through Web3Forms.
+4. **Toolkit launch.** The toolkit is marked "coming soon" and its buttons go to the launch list. At launch, set `toolkitCheckoutUrl` in `assets/js/config.js` and restore the price and `data-checkout` buttons on `/toolkits/` and the homepage.
 
-## Project structure
+## Blueprints and the review page
 
-- `index.html` — main landing page
-- `assessment.html` — AI readiness assessment and scorecard page
-- `privacy-policy.html` — privacy policy
-- `terms-of-service.html` — terms of service
-- `cookie-policy.html` — cookie policy
-- `clarity_ai_real_demo.html` — demo embed / sample case study page
-- `sample-report.html` — example report page
-- `robots.txt` — SEO crawler rules
-- `sitemap.xml` — XML sitemap
-- `CNAME` — custom domain entry for GitHub Pages
-- `og-image.png` — social preview image
-- `hero-bg.mp4` — background video asset
+```bash
+python3 scripts/build_pages.py   # after editing scripts/blueprints_data.py
+```
+
+The toolkit banner text and link on blueprint pages (`starterKit`) live in `assets/js/config.js` and are applied at page load, so changing them needs no rebuild. Questions from `/ask/` go to `askIntakeEndpoint`, or to the Web3Forms inbox; visitors who tick the opt-in are also subscribed to the newsletter.
+
+## Radar pipeline
+
+```bash
+pip install -r scripts/requirements.txt
+python scripts/update_feed.py --dry-run   # fetch sources and list candidates; no API calls
+python scripts/update_feed.py             # score with Claude and update public/data/feed.json
+```
+
+Sources: AWS ML Blog, NVIDIA Technical Blog, Anthropic (newsroom page; there's no RSS), LangChain, Hugging Face and VentureBeat AI. A source that fails is logged and skipped. Already-scored URLs are recorded in `scripts/state/radar_seen.json`, so no article is scored twice. Each run scores at most 60 articles.
+
+Behind a TLS-inspecting proxy, point `SSL_CERT_FILE` at your CA bundle.
 
 ## Local preview
 
-Because this is a static site, you can preview it locally without installing dependencies:
-
 ```bash
-cd /path/to/deploy-ready
-python3 -m http.server 8000
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
-
-Then open:
-
-```text
-http://localhost:8000/
-```
-
-A local health check was also verified successfully:
-
-```bash
-curl -I http://localhost:8000/
-```
-
-This returned an HTTP 200 OK response.
 
 ## Deploying with GitHub Pages
 
@@ -86,19 +94,3 @@ vshivesh-rgb.github.io
 ```
 
 GitHub Pages will also require the custom domain to be verified and HTTPS enabled.
-
-## Notes
-
-- This is a static HTML project; there is no build pipeline or application server.
-- The site is designed for SEO, lead generation, and marketing content rather than a dynamic web app.
-- If you want to add a contact form, analytics, or CMS integration later, the current structure can be extended without changing the hosting model.
-
-## Recommended next step
-
-The most likely deployment path is:
-
-- keep this repository as the source of truth,
-- push to GitHub,
-- enable GitHub Pages,
-- verify the DNS records for `deployready.ai`, and
-- confirm the published site resolves correctly at the live custom domain.

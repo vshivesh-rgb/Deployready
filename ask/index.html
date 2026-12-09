@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ask DeployReady: Free Answers to Your AI Production Questions | DeployReady</title>
+<meta name="description" content="Stuck between pilot and production? Send your AI use case, stack and bottleneck. We answer the most useful questions in depth, anonymised, in the Weekly Deployment Brief. Free."/>
+<link rel="canonical" href="https://deployready.ai/ask/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://deployready.ai/ask/"/>
+<meta property="og:title" content="Ask DeployReady: Free Answers to Your AI Production Questions | DeployReady"/>
+<meta property="og:description" content="Stuck between pilot and production? Send your AI use case, stack and bottleneck. We answer the most useful questions in depth, anonymised, in the Weekly Deployment Brief. Free."/>
+<meta property="og:image" content="https://deployready.ai/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ask DeployReady", "url": "https://deployready.ai/ask/", "publisher": {"@type": "Organization", "name": "DeployReady"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/brand.css"/>
+<link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo-link" aria-label="DeployReady home">
+    <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
+  </a>
+  <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/radar/">Radar</a></li>
+    <li><a href="/blueprints/">Blueprints</a></li>
+    <li><a href="/#readiness-meter" aria-current="page">Readiness Meter</a></li>
+    <li><a href="/toolkits/">Toolkits</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+  <a class="nav-cta" href="/#brief">Get the Weekly Brief</a>
+</nav>
+<header class="page-hero ask-hero">
+  <div class="container">
+    <span class="ask-badge">Free · Answered in the Weekly Brief</span>
+    <h1>Stuck Between Pilot and Production? <em>Ask DeployReady.</em></h1>
+    <p class="lede">Send us your AI use case, stack and bottleneck. Every week we pick the most useful questions and answer them in depth, anonymised, in the Weekly Deployment Brief.</p>
+  </div>
+</header>
+
+<main class="ask-body">
+  <div class="container">
+    <div class="ask-context" id="askContext" hidden></div>
+    <div class="ask-grid">
+      <aside class="ask-offer">
+        <div class="ask-offer-price"><strong>Free</strong><span>no payment, no sales call</span></div>
+        <h2>What to expect</h2>
+        <ul class="ask-checks light"><li>Selected questions answered in depth every week</li><li>Architecture, risks and next steps, written up</li><li>Anonymised: no names or companies published</li><li>Free, with no sales call</li></ul>
+        <h3>How it works</h3>
+        <ol class="ask-steps">
+          <li><strong>Share your context.</strong> Use case, stack, bottleneck and your specific question.</li>
+          <li><strong>We read every question.</strong> Each week we pick the ones other teams will learn most from.</li>
+          <li><strong>Read the answer.</strong> It's published, anonymised, in the Weekly Deployment Brief.</li>
+        </ol>
+      </aside>
+
+      <form class="ask-form" id="askForm" novalidate>
+        <h2>Ask your question</h2>
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="hidden" name="score"/><input type="hidden" name="blueprint"/><input type="hidden" name="source"/>
+        <label>Use case / industry
+          <input type="text" name="use_case" required maxlength="200" placeholder="e.g. Claims triage agent for a mid-size health insurer"/></label>
+        <label>Current stack &amp; models
+          <input type="text" name="stack" required maxlength="300" placeholder="e.g. Azure OpenAI, LangGraph, Postgres + pgvector, Salesforce"/></label>
+        <label>Primary bottleneck
+          <select name="bottleneck" required><option value="" disabled selected>Choose one…</option><option>Latency / Performance</option><option>Hallucinations / Eval Quality</option><option>Governance / Security</option><option>Agent Orchestration / Tools</option><option>ROI / Architecture Sanity Check</option></select></label>
+        <label>Specific question
+          <textarea name="question" rows="6" required placeholder="What decision are you trying to make, and what have you tried so far?"></textarea>
+          <span class="word-count" id="wordCount" aria-live="polite">0 / 300 words</span></label>
+        <label>Work email
+          <input type="email" name="email" required autocomplete="email" placeholder="you@company.com"/></label>
+        <label class="ask-optin"><input type="checkbox" name="subscribe"/> <span>Also send me the Weekly Deployment Brief, where answers are published. Unsubscribe anytime.</span></label>
+        <button class="btn-primary ask-submit" type="submit">Send my question</button>
+        <p class="ask-msg" id="askMsg" role="status"></p>
+        <p class="ask-disclaimer">Disclaimer: Answers provide general architectural guidance for educational purposes only. They do not constitute hands-on implementation, formal legal/compliance certification, or vendor endorsement.</p>
+        <p class="ask-privacy">By sending, you agree we may publish an anonymised version of your question and our answer. We never publish your name, email or company. Please don't include credentials, secrets or personal data.</p>
+      </form>
+
+      <div class="ask-done" id="askDone" hidden>
+        <h2>Question received.</h2>
+        <p id="askDoneText"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tk-faq">
+  <div class="container">
+    <h2>Questions</h2>
+    <dl>
+      <dt>Is it really free?</dt>
+      <dd>Yes. There's no payment and no sales call. We answer questions in public because one good answer helps many teams facing the same problem.</dd>
+      <dt>Will every question be answered?</dt>
+      <dd>We read every submission, but we can't answer each one individually. Each week we pick the questions other teams will learn most from. Common themes also shape our blueprints and toolkits.</dd>
+      <dt>Will my company be named?</dt>
+      <dd>No. We remove names, companies and anything identifying before publishing. If we need to clarify something, we may email you first.</dd>
+      <dt>What makes a good question?</dt>
+      <dd>A specific decision or blocker: "Should our claims agent use one model with tools, or a supervisor with workers?" works better than "Review our AI strategy."</dd>
+      <dt>Is this a substitute for an implementation partner or a compliance review?</dt>
+      <dd>No. It's general, educational guidance on architecture and approach. See the disclaimer above.</dd>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
+        <p>The Pilot-to-Production Playbook &amp; Radar for enterprise AI.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="/radar/">Deployment Radar</a></li>
+        <li><a href="/blueprints/">Blueprints</a></li>
+        <li><a href="/#readiness-meter">Readiness Meter</a></li>
+        <li><a href="/toolkits/">Toolkits</a></li>
+        <li><a href="/ask/">Ask DeployReady</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="mailto:info@deployready.ai">info@deployready.ai</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="/terms-of-service.html">Terms of Service</a></li>
+        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 DeployReady. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script>window.DR_BLUEPRINT_TITLES={"supervisor-worker-multi-agent": "Supervisor-Worker Multi-Agent Orchestration", "mcp-enterprise-tool-gateway": "MCP Enterprise Tool Gateway", "streaming-voice-agent": "Sub-Second Streaming Voice AI Agent", "hybrid-llm-reranking-recommendations": "Hybrid Semantic + LLM Re-Ranking Recommendation Engine", "agentic-rag-self-correcting": "Agentic RAG with Self-Correcting Retrieval & Citation Guardrails", "ai-gateway-semantic-cache-guardrails": "AI Gateway, Semantic Caching & Policy-as-Code Guardrails"};</script>
+<script src="/assets/js/ask.js" defer></script>
+</body>
+</html>
