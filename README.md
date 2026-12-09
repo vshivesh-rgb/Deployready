@@ -15,7 +15,6 @@
 | `assets/js/config.js` | **Site settings**: newsletter webhook, checkout URL, featured Radar banner |
 | `assets/js/site.js` | Nav, newsletter forms, checkout buttons |
 | `assets/js/radar.js` | Radar rendering, filters, search |
-| `assets/js/legacy-demos.js` | Animated workflow demos (moved from the homepage, for blueprint pages) |
 | `assets/css/brand.css` | Shared styles for sub-pages (same tokens as `index.html`) |
 | `public/data/feed.json` | Radar data, written by the pipeline |
 | `scripts/blueprints_data.py` | **Blueprint content**: edit here |
@@ -90,7 +89,7 @@ If you want the apex root domain (`deployready.ai`) to work, use these A records
 If you also want `www.deployready.ai`, add a `CNAME` record pointing to:
 
 ```text
-vshivesh-rgb.github.io
+<your-github-username>.github.io
 ```
 
 GitHub Pages will also require the custom domain to be verified and HTTPS enabled.
