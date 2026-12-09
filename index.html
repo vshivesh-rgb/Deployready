@@ -6,7 +6,7 @@
 
 <!-- ── Primary SEO ── -->
 <title>DeployReady — The Pilot-to-Production Playbook &amp; Radar for Enterprise AI</title>
-<meta name="description" content="Move AI from pilot to production. Practical architecture blueprints, governance frameworks, a daily Deployment Radar, and a free 15-question AI Readiness Meter for enterprise AI leaders."/>
+<meta name="description" content="Move AI from pilot to production. Practical architecture blueprints, governance frameworks, a daily Deployment Radar, and Ship It, a free 5-minute pilot-to-production simulation for enterprise AI leaders."/>
 <meta name="robots" content="index, follow"/>
 <meta name="author" content="DeployReady"/>
 <link rel="canonical" href="https://deployready.ai/"/>
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://deployready.ai/"/>
 <meta property="og:title" content="DeployReady — Move AI from Pilot to Production"/>
-<meta property="og:description" content="Architecture blueprints, governance frameworks and curated production intelligence for enterprise AI leaders. Free Readiness Meter and daily Deployment Radar."/>
+<meta property="og:description" content="Architecture blueprints, governance frameworks and curated production intelligence for enterprise AI leaders. Ship It simulation and daily Deployment Radar."/>
 <meta property="og:image" content="https://deployready.ai/og-image.png"/>
 <meta property="og:site_name" content="DeployReady"/>
 <!-- ── Twitter / X Card ── -->
@@ -51,7 +51,7 @@
      "name": "What is DeployReady?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "DeployReady is an independent publication and toolkit for enterprise AI leaders who need to move AI use cases from pilot to production. It combines production architecture blueprints, the daily Deployment Radar, the free Readiness Meter, and self-serve toolkits, all organised around the 8-Stage Adoption Architecture."
+      "text": "DeployReady is an independent publication and toolkit for enterprise AI leaders who need to move AI use cases from pilot to production. It combines production architecture blueprints, the daily Deployment Radar, the free Ship It simulation, and self-serve toolkits, all organised around the 8-Stage Adoption Architecture."
      }
     },
     {
@@ -72,10 +72,10 @@
     },
     {
      "@type": "Question",
-     "name": "Is the Readiness Meter really free?",
+     "name": "What is Ship It?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. It is a 15-question self-assessment across 9 pillars, benchmarked against the NASSCOM AI Adoption Index. Your composite score appears as soon as you finish. Add your work email to unlock the full pillar-by-pillar breakdown and a stage-by-stage action plan."
+      "text": "A free, 5-minute pilot-to-production simulation. You make 8 real decisions, from choosing the first use case to scaling across the business, and see how each one moves your speed, trust, value and budget. You finish with a score, a deployment personality and the production lesson behind every call. No sign-up needed."
      }
     },
     {
@@ -296,14 +296,19 @@ h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;}
 .readiness p{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:18px;}
 .readiness-note{background:rgba(255,255,255,0.05);border-left:3px solid #b91c1c;padding:18px 22px;border-radius:0 8px 8px 0;margin-bottom:32px;}
 .readiness-note p{font-size:13px;margin-bottom:0;}
-.pillars-header{display:flex;justify-content:space-between;margin-bottom:18px;}
-.pillars-header span{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;}
-.pillar-row{margin-bottom:13px;}
-.pillar-label{display:flex;justify-content:space-between;margin-bottom:5px;}
-.pillar-label span{font-size:12px;color:rgba(255,255,255,0.65);}
-.pillar-label strong{font-size:12px;color:#b91c1c;}
-.pillar-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;}
-.pillar-fill{height:100%;background:#b91c1c;border-radius:2px;transition:width 0.9s ease;width:0%;}
+.sip-card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,0.35);}
+.sip-top{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#b91c1c;margin-bottom:14px;}
+.sip-top span:first-child{color:#999;}
+.sip-meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;}
+.sip-meters div{background:#f9f8f7;border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:6px;}
+.sip-meters span{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;}
+.sip-meters strong{font-size:13px;color:#0f1c2e;}
+.sip-meters i{grid-column:1/-1;height:3px;border-radius:2px;background:linear-gradient(90deg,#b91c1c var(--w),#e7e2da var(--w));}
+.sip-q{font-family:'Playfair Display',serif;font-size:19px !important;color:#0f1c2e !important;line-height:1.4 !important;margin-bottom:14px !important;}
+.sip-opt{display:flex;gap:10px;font-size:13.5px;color:#333;background:#f9f8f7;border:1.5px solid #ece7df;border-radius:8px;padding:10px 12px;margin-bottom:8px;line-height:1.45;}
+.sip-opt b{flex:none;width:20px;height:20px;border-radius:50%;background:#0f1c2e;color:#fff;font-size:11px;display:grid;place-items:center;}
+.sip-opt.sel{border-color:#166534;background:#f0fdf4;}
+.sip-verdict{margin-top:12px;font-size:12px;font-weight:700;color:#166534;letter-spacing:0.5px;}
 .score-summary{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;}
 .score-composite span{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;}
 .score-composite strong{font-family:'Playfair Display',serif;font-size:26px;color:#fff;display:block;}
@@ -536,7 +541,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   <ul class="nav-links">
     <li><a href="/radar/">Radar</a></li>
     <li><a href="/blueprints/">Blueprints</a></li>
-    <li><a href="#readiness-meter">Readiness Meter</a></li>
+    <li><a href="/ship-it/">Ship It</a></li>
     <li><a href="/toolkits/">Toolkits</a></li>
     <li><a href="/about/">About</a></li>
   </ul>
@@ -558,7 +563,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <h1 class="display">Move AI from Pilot to Production.<br/><em>Without the 88% Failure Rate.</em></h1>
         <p style="margin-left:auto;margin-right:auto;">Practical architecture blueprints, governance frameworks, and curated production intelligence for enterprise AI leaders.</p>
         <div class="cta-group">
-          <a class="btn-primary" href="#readiness-meter">Take the Free Readiness Meter</a>
+          <a class="btn-primary" href="/ship-it/">Can You Ship It? Try the 5-Min Simulation</a>
           <a class="btn-secondary btn-readiness-pulse" href="/radar/">Explore the Deployment Radar</a>
         </div>
         <form class="nl-bar" data-newsletter data-source="hero" novalidate>
@@ -671,27 +676,30 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   </div>
 </section>
 
-<!-- 6. READINESS METER -->
-<section class="readiness" id="readiness-meter">
+<!-- 6. SHIP IT -->
+<section class="readiness" id="ship-it">
   <div class="container">
     <div class="readiness-grid">
       <div>
-        <span class="eyebrow">Free Tool · Readiness Meter</span>
-        <h2 class="display">Know where you stand before you spend any money.</h2>
-        <p>The Readiness Meter is a free 15-question self-assessment benchmarked against the NASSCOM AI Adoption Index. It takes 5 minutes and gives you an instant composite score across 9 pillars.</p>
-        <p>Your composite score appears as soon as you finish. Add your work email to unlock the full 9-pillar diagnostic breakdown and a stage-by-stage action plan mapped to the adoption architecture.</p>
-        <div class="readiness-note">
-          <p>Scores below 2.8 usually mean the foundations come first: Stages 01–03 (readiness, value discovery and use case prioritisation). Scores above 2.8 with a defined use case are typically ready to work through Stages 04–08.</p>
-        </div>
-        <a class="btn-primary" href="assessment.html">Take the Free Readiness Meter</a>
+        <span class="eyebrow">Free · Ship It</span>
+        <h2 class="display">88% of AI pilots never reach production. Can you ship yours?</h2>
+        <p>Ship It puts you in charge of AI at a mid-size insurer. Make 8 real decisions, from the first use case to scaling across the business, and watch each one move your speed, trust, value and budget.</p>
+        <p>Whether you're a student, a professional or an executive, you finish with a score, a deployment personality and the production lesson behind every call. It takes about 5 minutes, with no sign-up.</p>
+        <a class="btn-primary" href="/ship-it/">Start the Simulation</a>
       </div>
-      <div id="pillarsContainer">
-        <div class="pillars-header"><span>Sample Score: 9 Pillars</span><span>out of 4.0</span></div>
-        <div id="pillarBars"></div>
-        <div class="score-summary">
-          <div class="score-composite"><span>Sample Composite Score</span><strong>2.09 / 4.0</strong></div>
-          <div class="score-stage">Enthusiast Stage</div>
+      <div class="sip-card" aria-hidden="true">
+        <div class="sip-top"><span>Decision 4 of 8</span><span>Launch pressure</span></div>
+        <div class="sip-meters">
+          <div><span>Speed</span><strong>65</strong><i style="--w:65%"></i></div>
+          <div><span>Trust</span><strong>70</strong><i style="--w:70%"></i></div>
+          <div><span>Value</span><strong>80</strong><i style="--w:80%"></i></div>
+          <div><span>Budget</span><strong>60</strong><i style="--w:60%"></i></div>
         </div>
+        <p class="sip-q">The demo hit 94% accuracy. Risk asks for an audit trail before launch. Launch is in two weeks.</p>
+        <div class="sip-opt"><b>A</b>Launch on schedule and add logging afterwards.</div>
+        <div class="sip-opt"><b>B</b>Delay three weeks and build the full audit trail.</div>
+        <div class="sip-opt sel"><b>C</b>Launch to 5% of claims with a human reviewer and logging from day one.</div>
+        <div class="sip-verdict">Strong call · Trust +10 · Speed +10</div>
       </div>
     </div>
   </div>
@@ -756,7 +764,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
           <div class="nl-msg" role="status"></div>
           <div class="nl-note">One email a week: what shipped, what broke, what it means for your roadmap. Unsubscribe anytime.</div>
         </form>
-    <div class="closing-alt"><a href="#readiness-meter">Or take the free Readiness Meter: 15 questions, 5 minutes</a></div>
+    <div class="closing-alt"><a href="/ship-it/">Or try Ship It: can you get an AI pilot into production?</a></div>
   </div>
 </section>
 
@@ -775,7 +783,7 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <ul>
           <li><a href="/radar/">Deployment Radar</a></li>
           <li><a href="/blueprints/">Blueprints</a></li>
-          <li><a href="#readiness-meter">Readiness Meter</a></li>
+          <li><a href="/ship-it/">Ship It</a></li>
           <li><a href="/toolkits/">Toolkits</a></li>
           <li><a href="/ask/">Ask DeployReady</a></li>
           <li><a href="/about/">About</a></li>
@@ -835,11 +843,6 @@ const tools = [
 ];
 
 
-const pillars = [
-  {label:"Leadership & Strategy",score:2.5},{label:"Data Infrastructure",score:1.8},{label:"Talent & Skills",score:1.5},
-  {label:"Technology & Cloud",score:2.9},{label:"Use Case Pipeline",score:2.2},{label:"Governance & Risk",score:1.3},
-  {label:"Deployment & MLOps",score:2.3},{label:"Maintenance & Monitoring",score:3.2},{label:"Exec Sponsorship",score:1.1},
-];
 
 const whyItems = [
   {icon:"barchart",title:"Grounded in production experience",body:"DeployReady is built from hands-on experience designing, deploying and stabilising AI systems inside large enterprises. Every blueprint reflects what actually survives contact with production."},
@@ -852,7 +855,7 @@ const whyItems = [
 const faqs = [
  {
   "q": "What is DeployReady?",
-  "a": "DeployReady is an independent publication and toolkit for enterprise AI leaders who need to move AI use cases from pilot to production. It combines production architecture blueprints, the daily Deployment Radar, the free Readiness Meter, and self-serve toolkits, all organised around the 8-Stage Adoption Architecture."
+  "a": "DeployReady is an independent publication and toolkit for enterprise AI leaders who need to move AI use cases from pilot to production. It combines production architecture blueprints, the daily Deployment Radar, the free Ship It simulation, and self-serve toolkits, all organised around the 8-Stage Adoption Architecture."
  },
  {
   "q": "Who is it written for?",
@@ -863,8 +866,8 @@ const faqs = [
   "a": "Every morning an automated pipeline reads engineering blogs and industry news from AWS, NVIDIA, Anthropic, LangChain, Hugging Face and VentureBeat. An AI model scores each article from 1 to 10 for relevance to enterprise deployment and governance, filters out consumer hype, and keeps only articles scoring 7 or above. Each one gets a two-sentence DeployReady Take. The curation is AI-assisted, so always read the original source before acting on it."
  },
  {
-  "q": "Is the Readiness Meter really free?",
-  "a": "Yes. It is a 15-question self-assessment across 9 pillars, benchmarked against the NASSCOM AI Adoption Index. Your composite score appears as soon as you finish. Add your work email to unlock the full pillar-by-pillar breakdown and a stage-by-stage action plan."
+  "q": "What is Ship It?",
+  "a": "A free, 5-minute pilot-to-production simulation. You make 8 real decisions, from choosing the first use case to scaling across the business, and see how each one moves your speed, trust, value and budget. You finish with a score, a deployment personality and the production lesson behind every call. No sign-up needed."
  },
  {
   "q": "What is in the 8-Stage Pilot-to-Production Toolkit?",
@@ -911,13 +914,6 @@ const toolkitItems = [
 document.getElementById('tkList').innerHTML = toolkitItems.map(t=>`<div class="tk-item"><div>${ico(t.icon,'#fca5a5',30)}</div><div><h3 class="display">${t.title}</h3><p>${t.body}</p><span class="tk-stage">${t.stage}</span></div></div>`).join('');
 
 
-// ── Pillars ───
-const pillarBars = document.getElementById('pillarBars');
-pillarBars.innerHTML = pillars.map(p=>`<div class="pillar-row"><div class="pillar-label"><span>${p.label}</span><strong>${p.score.toFixed(1)}</strong></div><div class="pillar-bar"><div class="pillar-fill" data-width="${(p.score/4)*100}"></div></div></div>`).join('');
-const observer = new IntersectionObserver(([e])=>{
-  if(e.isIntersecting){ document.querySelectorAll('.pillar-fill').forEach(el=>{ el.style.width=el.dataset.width+'%'; }); observer.disconnect(); }
-},{threshold:0.3});
-observer.observe(document.getElementById('pillarsContainer'));
 
 // ── Why grid ──
 document.getElementById('whyGrid').innerHTML = whyItems.map(w=>`<div class="why-card"><div class="why-icon">${ico(w.icon,'#b91c1c',38)}</div><h3 class="display">${w.title}</h3><p>${w.body}</p></div>`).join('');

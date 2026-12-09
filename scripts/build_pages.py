@@ -77,7 +77,7 @@ def nav(active=""):
   <ul class="nav-links">
     {li('/radar/', 'Radar', 'radar')}
     {li('/blueprints/', 'Blueprints', 'blueprints')}
-    {li('/#readiness-meter', 'Readiness Meter', '')}
+    {li('/ship-it/', 'Ship It', 'shipit')}
     {li('/toolkits/', 'Toolkits', 'toolkits')}
     {li('/about/', 'About', 'about')}
   </ul>
@@ -97,7 +97,7 @@ def footer(scripts=""):
       <div><h4>Explore</h4><ul>
         <li><a href="/radar/">Deployment Radar</a></li>
         <li><a href="/blueprints/">Blueprints</a></li>
-        <li><a href="/#readiness-meter">Readiness Meter</a></li>
+        <li><a href="/ship-it/">Ship It</a></li>
         <li><a href="/toolkits/">Toolkits</a></li>
         <li><a href="/ask/">Ask DeployReady</a></li>
       </ul></div>
@@ -366,7 +366,7 @@ def page_ask():
       <form class="ask-form" id="askForm" novalidate>
         <h2>Ask your question</h2>
         <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
-        <input type="hidden" name="score"/><input type="hidden" name="blueprint"/><input type="hidden" name="source"/>
+        <input type="hidden" name="blueprint"/><input type="hidden" name="source"/>
         <label>Use case / industry
           <input type="text" name="use_case" required maxlength="200" placeholder="e.g. Claims triage agent for a mid-size health insurer"/></label>
         <label>Current stack &amp; models
@@ -455,7 +455,7 @@ def update_home():
 
 def sitemap():
     urls = ["/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
-        "/ask/", "/toolkits/", "/about/"]
+        "/ship-it/", "/ask/", "/toolkits/", "/about/"]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-08</lastmod></url>\n" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 

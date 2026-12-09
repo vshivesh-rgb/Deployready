@@ -6,12 +6,13 @@
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: hero and newsletter, stats, 8-stage architecture, blueprints, toolkit preview, Readiness Meter, FAQ |
+| `index.html` | Homepage: hero and newsletter, stats, 8-stage architecture, blueprints, toolkit preview, Ship It teaser, FAQ |
 | `radar/` | Deployment Radar: a filterable feed rendered from `public/data/feed.json` |
 | `blueprints/` | Blueprints hub + 6 reference architectures (**generated**) |
 | `ask/` | Ask DeployReady: free question form; selected answers go in the Weekly Brief (**generated**) |
 | `toolkits/` | Digital toolkit storefront |
-| `assessment.html` | 15-question, 9-pillar Readiness Meter (compiled React bundle) |
+| `ship-it/` | Ship It: 8-decision pilot-to-production simulation (`assets/js/shipit.js`, `assets/css/shipit.css`) |
+| `assessment.html` | Redirects the retired Readiness Meter to `/ship-it/` |
 | `assets/js/config.js` | **Site settings**: newsletter webhook, checkout URL, featured Radar banner |
 | `assets/js/site.js` | Nav, newsletter forms, checkout buttons |
 | `assets/js/radar.js` | Radar rendering, filters, search |

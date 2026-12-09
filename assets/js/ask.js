@@ -18,25 +18,17 @@
     });
   }
 
-  // Context from the Readiness Meter (?score=2.09) or a blueprint page (?blueprint=slug)
-  var score = parseFloat(params.get('score'));
+  // Context from a blueprint page (?blueprint=slug)
   var bp = params.get('blueprint');
   var titles = window.DR_BLUEPRINT_TITLES || {};
   var ctx = document.getElementById('askContext');
   var lines = [];
-  if (!isNaN(score) && score >= 0 && score <= 4) {
-    form.elements.score.value = score.toFixed(2);
-    lines.push('<strong>Your Readiness Meter composite: ' + score.toFixed(2) + ' / 4.0.</strong> ' +
-      (score < 2.8
-        ? 'Below 2.8 usually means the foundations (data, governance, use-case selection) are what’s holding production back. Tell us which pillar scored lowest.'
-        : 'Above 2.8 you’re usually ready to build. Tell us which use case you’re taking to production.'));
-  }
   if (bp && titles[bp]) {
     form.elements.blueprint.value = bp;
     lines.push('<strong>Regarding:</strong> ' + esc(titles[bp]) + ' blueprint.');
   }
   if (lines.length) { ctx.innerHTML = lines.join('<br>'); ctx.hidden = false; }
-  form.elements.source.value = params.get('source') || (bp ? 'blueprint' : (!isNaN(score) ? 'readiness-meter' : 'direct'));
+  form.elements.source.value = params.get('source') || (bp ? 'blueprint' : 'direct');
 
   function words(s) { return (s.trim().match(/\S+/g) || []).length; }
   function updateCount() {
@@ -92,7 +84,6 @@
       bottleneck: form.elements.bottleneck.value,
       question: question.value.trim(),
       subscribe: form.elements.subscribe.checked,
-      readiness_score: form.elements.score.value || '',
       blueprint: form.elements.blueprint.value || '',
       source: form.elements.source.value,
       submitted_at: new Date().toISOString()
