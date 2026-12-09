@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 <!-- ── Primary SEO ── -->
-<title>DeployReady — The Pilot-to-Production Playbook &amp; Radar for Enterprise AI</title>
-<meta name="description" content="Move AI from pilot to production. Practical architecture blueprints, governance frameworks, a daily Deployment Radar, and Ship It, a free 5-minute pilot-to-production simulation for enterprise AI leaders."/>
+<title>DeployReady — Ask Anything About AI | Plain-English Answers</title>
+<meta name="description" content="Got a question about AI? Ask it here. Free, plain-English answers on AI careers, skills, studying, tools and small business, plus production playbooks for teams."/>
 <meta name="robots" content="index, follow"/>
 <meta name="author" content="DeployReady"/>
 <link rel="canonical" href="https://deployready.ai/"/>
 <!-- ── Open Graph ── -->
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://deployready.ai/"/>
-<meta property="og:title" content="DeployReady — Move AI from Pilot to Production"/>
-<meta property="og:description" content="Architecture blueprints, governance frameworks and curated production intelligence for enterprise AI leaders. Ship It simulation and daily Deployment Radar."/>
+<meta property="og:title" content="DeployReady — Ask Anything About AI"/>
+<meta property="og:description" content="Free, plain-English answers about AI for students, job seekers, professionals and small business owners."/>
 <meta property="og:image" content="https://deployready.ai/og-image.png"/>
 <meta property="og:site_name" content="DeployReady"/>
 <!-- ── Twitter / X Card ── -->
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="DeployReady — Move AI from Pilot to Production"/>
-<meta name="twitter:description" content="Blueprints, governance frameworks and a daily Deployment Radar for enterprise AI leaders."/>
+<meta name="twitter:title" content="DeployReady — Ask Anything About AI"/>
+<meta name="twitter:description" content="Free, plain-English answers about AI for students, job seekers, professionals and small business owners."/>
 <meta name="twitter:image" content="https://deployready.ai/og-image.png"/>
 <!-- ── Schema.org ── -->
 <script type="application/ld+json">
@@ -38,7 +38,7 @@
    "@type": "WebSite",
    "name": "DeployReady",
    "url": "https://deployready.ai",
-   "description": "The Pilot-to-Production Playbook & Radar for enterprise AI.",
+   "description": "Plain-English answers about AI for everyone, plus production playbooks for teams.",
    "publisher": {
     "@id": "https://deployready.ai/#org"
    }
@@ -51,7 +51,7 @@
      "name": "What is DeployReady?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "DeployReady is an independent publication and toolkit for enterprise AI leaders who need to move AI use cases from pilot to production. It combines production architecture blueprints, the daily Deployment Radar, the free Ship It simulation, and self-serve toolkits, all organised around the 8-Stage Adoption Architecture."
+      "text": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints, the daily Deployment Radar and Ship It, a pilot-to-production simulation."
      }
     },
     {
@@ -59,7 +59,7 @@
      "name": "Who is it written for?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "CIOs, CDOs, heads of AI and data, enterprise architects, and risk and compliance leaders, particularly in regulated industries such as banking, insurance, healthcare and retail, where governance determines whether an AI system ships."
+      "text": "Anyone with a practical question about AI: students and learners, job seekers and working professionals, and small business owners. The blueprints, Radar and Ship It are written for teams taking AI into production at work."
      }
     },
     {
@@ -120,6 +120,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,16,30,0.72
 nav.scrolled{background:rgba(8,16,30,0.97);}
 .nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1;display:block;}
 .nav-links{display:flex;gap:36px;list-style:none;}
+@media(min-width:961px) and (max-width:1240px){.nav-links{gap:20px !important;}.nav-links a{font-size:13.5px !important;}}
 .nav-links a{font-size:14px;color:rgba(255,255,255,0.7);text-decoration:none;font-weight:500;transition:color 0.2s;}
 .nav-links a:hover{color:#fff;}
 .nav-cta{background:#b91c1c;color:#fff;border:none;cursor:pointer;padding:10px 22px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;border-radius:6px;transition:background 0.2s;}
@@ -539,6 +540,8 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   </a>
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
+    <li><a href="/ask/">Ask</a></li>
+    <li><a href="/answers/">Answers</a></li>
     <li><a href="/radar/">Radar</a></li>
     <li><a href="/blueprints/">Blueprints</a></li>
     <li><a href="/ship-it/">Ship It</a></li>
@@ -559,24 +562,128 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   <div class="container">
     <div class="hero-grid">
       <div id="brief">
-        <span class="hero-badge">Enterprise AI Implementation Intelligence</span>
-        <h1 class="display">Move AI from Pilot to Production.<br/><em>Without the 88% Failure Rate.</em></h1>
-        <p style="margin-left:auto;margin-right:auto;">Practical architecture blueprints, governance frameworks, and curated production intelligence for enterprise AI leaders.</p>
-        <div class="cta-group">
-          <a class="btn-primary" href="/ship-it/">Can You Ship It? Try the 5-Min Simulation</a>
-          <a class="btn-secondary btn-readiness-pulse" href="/radar/">Explore the Deployment Radar</a>
+        <span class="hero-badge">Free · Plain-English AI Answers</span>
+        <h1 class="display">Got a question about AI?<br/><em>Ask it here.</em></h1>
+        <p style="margin-left:auto;margin-right:auto;">Practical, plain-English answers for students, job seekers, professionals and small business owners. No jargon, no hype, no sign-up.</p>
+        <form class="hero-ask" action="/ask/" method="get" role="search">
+          <label for="heroQ" class="sr-only">Your question about AI</label>
+          <input id="heroQ" type="text" name="q" maxlength="300" placeholder="e.g. Which AI skills should I learn to stay employable?" autocomplete="off"/>
+          <input type="hidden" name="source" value="hero"/>
+          <button type="submit">Ask</button>
+        </form>
+        <div class="hero-popular"><span>Popular:</span>
+          <a href="/answers/will-ai-take-my-job/">Will AI take my job?</a>
+          <a href="/answers/learn-ai-with-no-coding/">Learn AI with no coding</a>
+          <a href="/answers/ai-for-small-business/">AI for my small business</a>
         </div>
         <form class="nl-bar" data-newsletter data-source="hero" novalidate>
           <div class="nl-row">
             <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
-            <input type="email" name="email" placeholder="you@company.com" required aria-label="Work email" autocomplete="email"/>
-            <button type="submit">Get the Weekly Deployment Brief</button>
+            <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+            <button type="submit">Get the Weekly Brief</button>
           </div>
           <div class="nl-msg" role="status"></div>
-          <div class="nl-note">One email a week: what shipped, what broke, what it means for your roadmap. Unsubscribe anytime.</div>
+          <div class="nl-note">One plain-English AI email a week. Unsubscribe anytime.</div>
         </form>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 2. ANSWERS (generated by scripts/build_pages.py) -->
+<section class="home-answers" id="answers">
+  <div class="container">
+<!-- ANSWERS:START -->
+    <div class="ha-head">
+      <span class="eyebrow">Answers for you</span>
+      <h2 class="display">Real questions about AI, answered in plain English.</h2>
+    </div>
+    <div class="ha-auds">
+      <div class="ha-aud">
+        <h3>I&#x27;m a student or learner</h3>
+        <p>Learn AI, study smarter and plan your career.</p>
+        <ul><li><a href="/answers/learn-ai-with-no-coding/">How do I start learning AI with no coding background?</a></li><li><a href="/answers/students-use-ai-without-cheating/">How can students use AI without cheating?</a></li></ul>
+        <a class="ha-more" href="/answers/?category=Students+%26+Learners">See all answers →</a>
+      </div>
+      <div class="ha-aud">
+        <h3>I&#x27;m job hunting or working</h3>
+        <p>Protect your career and use AI well at work.</p>
+        <ul><li><a href="/answers/will-ai-take-my-job/">Will AI take my job?</a></li><li><a href="/answers/ai-skills-employers-want/">What AI skills are employers looking for?</a></li></ul>
+        <a class="ha-more" href="/answers/?category=Job+Seekers+%26+Professionals">See all answers →</a>
+      </div>
+      <div class="ha-aud">
+        <h3>I run a small business</h3>
+        <p>Save time and grow with AI, without the hype.</p>
+        <ul><li><a href="/answers/ai-for-small-business/">How can AI help my small business?</a></li><li><a href="/answers/what-to-automate-first-small-business/">What should a small business automate with AI first?</a></li></ul>
+        <a class="ha-more" href="/answers/?category=Small+Business">See all answers →</a>
+      </div>
+    </div>
+    <h3 class="ha-sub">What people are reading</h3>
+    <div class="ha-grid">
+      <a class="ha-card" href="/answers/will-ai-take-my-job/">
+        <span>Job Seekers &amp; Professionals</span>
+        <h3>Will AI take my job?</h3>
+        <p>For most people, AI will change their job before it replaces it.</p>
+      </a>
+      <a class="ha-card" href="/answers/learn-ai-with-no-coding/">
+        <span>Students &amp; Learners</span>
+        <h3>How do I start learning AI with no coding background?</h3>
+        <p>Start by using AI, not studying it.</p>
+      </a>
+      <a class="ha-card" href="/answers/ai-for-small-business/">
+        <span>Small Business</span>
+        <h3>How can AI help my small business?</h3>
+        <p>AI is most useful to small businesses for everyday admin and communication: drafting emails and social posts, answering common customer questions, summarising documents, writing product descriptions and helping with bookkeeping.</p>
+      </a>
+      <a class="ha-card" href="/answers/which-ai-assistant-should-i-use/">
+        <span>For Everyone</span>
+        <h3>ChatGPT, Claude, Gemini or Copilot: which AI assistant should I use?</h3>
+        <p>All the major AI assistants are capable for everyday tasks, and the best one depends on what you do most and the tools you already use.</p>
+      </a>
+      <a class="ha-card" href="/answers/students-use-ai-without-cheating/">
+        <span>Students &amp; Learners</span>
+        <h3>How can students use AI without cheating?</h3>
+        <p>Use AI to help you learn, not to do the work you&#x27;ll be assessed on.</p>
+      </a>
+      <a class="ha-card" href="/answers/can-i-trust-ai-answers/">
+        <span>For Everyone</span>
+        <h3>Can I trust AI answers? How to spot when AI is wrong</h3>
+        <p>Treat AI answers like advice from a confident, well-read friend who is sometimes wrong.</p>
+      </a>
+    </div>
+    <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all 12 answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>
+<!-- ANSWERS:END -->
+  </div>
+</section>
+
+<!-- 3. ASK A QUESTION -->
+<section class="ask-section" id="ask" style="background:#f9f8f7;">
+  <div class="container">
+<!-- ASK:START -->
+<div class="ask-card">
+  <div class="ask-card-main">
+    <span class="ask-badge">Free · Ask DeployReady</span>
+    <h2 class="display">Got a question about AI? Ask us.</h2>
+    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
+    <ul class="ask-checks"><li>Plain-English answers, no jargon</li><li>Anonymised: we never publish your name</li><li>Free, with no sign-up needed</li><li>Optional email when your answer is live</li></ul>
+  </div>
+  <div class="ask-card-price">
+    <span class="ask-price-label">Cost</span>
+    <strong class="ask-price">Free</strong>
+    <a class="ask-btn" href="/ask/?source=homepage">Ask your question →</a>
+    <span class="ask-fine">No sign-up needed</span>
+  </div>
+</div>
+<!-- ASK:END -->
+  </div>
+</section>
+
+<!-- FOR BUILDERS & TEAMS -->
+<section class="teams-divider" id="teams">
+  <div class="container">
+    <span class="eyebrow">For builders &amp; teams</span>
+    <h2 class="display">Taking AI to production at work?</h2>
+    <p>Production blueprints, the daily Deployment Radar, Ship It and toolkits for teams moving AI from pilot to production.</p>
   </div>
 </section>
 
@@ -705,27 +812,6 @@ a.nav-cta{text-decoration:none;display:inline-block;}
   </div>
 </section>
 
-<!-- 6b. ASK AN AI ARCHITECT -->
-<section class="ask-section" id="ask" style="background:#f9f8f7;">
-  <div class="container">
-<!-- ASK:START -->
-<div class="ask-card">
-  <div class="ask-card-main">
-    <span class="ask-badge">Free · Ask DeployReady</span>
-    <h2 class="display">Stuck Between Pilot and Production? Ask Us.</h2>
-    <p>Send us your AI use case, stack and bottleneck. Every week we pick the most useful questions and answer them in depth, anonymised, in the Weekly Deployment Brief.</p>
-    <ul class="ask-checks"><li>Selected questions answered in depth every week</li><li>Architecture, risks and next steps, written up</li><li>Anonymised: no names or companies published</li><li>Free, with no sales call</li></ul>
-  </div>
-  <div class="ask-card-price">
-    <span class="ask-price-label">Cost</span>
-    <strong class="ask-price">Free</strong>
-    <a class="ask-btn" href="/ask/?source=homepage">Ask your question →</a>
-    <span class="ask-fine">Anonymised · Answered in the Weekly Brief</span>
-  </div>
-</div>
-<!-- ASK:END -->
-  </div>
-</section>
 
 <!-- 7. WHY DEPLOYREADY -->
 <section id="why">
@@ -753,18 +839,18 @@ a.nav-cta{text-decoration:none;display:inline-block;}
 <!-- 9. CLOSING CTA: NEWSLETTER -->
 <section class="closing-cta" id="closing">
   <div class="container">
-    <h2 class="display">Get the Weekly Deployment Brief.</h2>
-    <p>The week's most important production AI developments, one new blueprint or framework, and the DeployReady Take on what it means for your roadmap. Free.</p>
+    <h2 class="display">Get the Weekly Brief.</h2>
+    <p>One plain-English email a week: new answers, useful AI tools and what the latest AI news means for you. Free.</p>
     <form class="nl-bar" data-newsletter data-source="closing" novalidate>
           <div class="nl-row">
             <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
-            <input type="email" name="email" placeholder="you@company.com" required aria-label="Work email" autocomplete="email"/>
-            <button type="submit">Get the Weekly Deployment Brief</button>
+            <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+            <button type="submit">Get the Weekly Brief</button>
           </div>
           <div class="nl-msg" role="status"></div>
-          <div class="nl-note">One email a week: what shipped, what broke, what it means for your roadmap. Unsubscribe anytime.</div>
+          <div class="nl-note">Unsubscribe anytime.</div>
         </form>
-    <div class="closing-alt"><a href="/ship-it/">Or try Ship It: can you get an AI pilot into production?</a></div>
+    <div class="closing-alt"><a href="/ask/?source=closing">Or ask your own question about AI</a></div>
   </div>
 </section>
 
@@ -776,16 +862,17 @@ a.nav-cta{text-decoration:none;display:inline-block;}
         <div style="display:flex;flex-direction:column;line-height:1;gap:6px;">
     <span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span>
   </div>
-        <p style="margin-top:12px;">The Pilot-to-Production Playbook &amp; Radar for enterprise AI.</p>
+        <p style="margin-top:12px;">Plain-English answers about AI, plus production playbooks for teams.</p>
       </div>
       <div class="footer-nav">
         <h4>Navigation</h4>
         <ul>
+          <li><a href="/ask/">Ask a question</a></li>
+          <li><a href="/answers/">Answers</a></li>
           <li><a href="/radar/">Deployment Radar</a></li>
           <li><a href="/blueprints/">Blueprints</a></li>
           <li><a href="/ship-it/">Ship It</a></li>
           <li><a href="/toolkits/">Toolkits</a></li>
-          <li><a href="/ask/">Ask DeployReady</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
       </div>
@@ -855,11 +942,11 @@ const whyItems = [
 const faqs = [
  {
   "q": "What is DeployReady?",
-  "a": "DeployReady is an independent publication and toolkit for enterprise AI leaders who need to move AI use cases from pilot to production. It combines production architecture blueprints, the daily Deployment Radar, the free Ship It simulation, and self-serve toolkits, all organised around the 8-Stage Adoption Architecture."
+  "a": "DeployReady is an independent, vendor-neutral place to get plain-English answers about AI. Students, job seekers, professionals and small business owners can ask any question about AI and read practical answers in the free Answers library. For teams building with AI, it also publishes production blueprints, the daily Deployment Radar and Ship It, a pilot-to-production simulation."
  },
  {
   "q": "Who is it written for?",
-  "a": "CIOs, CDOs, heads of AI and data, enterprise architects, and risk and compliance leaders, particularly in regulated industries such as banking, insurance, healthcare and retail, where governance determines whether an AI system ships."
+  "a": "Anyone with a practical question about AI: students and learners, job seekers and working professionals, and small business owners. The blueprints, Radar and Ship It are written for teams taking AI into production at work."
  },
  {
   "q": "How is the Deployment Radar curated?",

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generates the Blueprints hub, the blueprint detail pages, the /ask page,
-the homepage blueprint preview + review card, and sitemap.xml.
+"""Generates the Answers library and answer pages, the Blueprints hub and
+blueprint pages, the /ask page, the homepage previews and sitemap.xml.
 
     python3 scripts/build_pages.py
 
-Content lives in scripts/blueprints_data.py. Toolkit details and endpoints
+Content lives in scripts/answers_data.py and scripts/blueprints_data.py. Toolkit details and endpoints
 live in assets/js/config.js (bound at runtime via data-cfg),
 so changing a price never requires a rebuild.
 """
@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from blueprints_data import BLUEPRINTS, CATEGORIES, STAGES, UPDATED  # noqa: E402
+import answers_data as A  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://deployready.ai"
@@ -23,18 +24,16 @@ e = html.escape
 BY_SLUG = {b["slug"]: b for b in BLUEPRINTS}
 HOME_FEATURED = ["supervisor-worker-multi-agent", "streaming-voice-agent", "agentic-rag-self-correcting"]
 
-BOTTLENECKS = ["Latency / Performance", "Hallucinations / Eval Quality", "Governance / Security",
-               "Agent Orchestration / Tools", "ROI / Architecture Sanity Check"]
+ROLES = ["Student or learner", "Job seeker or working professional", "Small business owner", "Something else"]
 
 ASK_DELIVERABLES = [
-    "Selected questions answered in depth every week",
-    "Architecture, risks and next steps, written up",
-    "Anonymised: no names or companies published",
-    "Free, with no sales call",
+    "Plain-English answers, no jargon",
+    "Anonymised: we never publish your name",
+    "Free, with no sign-up needed",
+    "Optional email when your answer is live",
 ]
-DISCLAIMER = ("Disclaimer: Answers provide general architectural guidance for educational purposes only. "
-              "They do not constitute hands-on implementation, formal legal/compliance certification, "
-              "or vendor endorsement.")
+DISCLAIMER = ("Answers are general information for educational purposes only. They are not professional, "
+              "legal, financial, medical or career advice.")
 
 
 # ─────────────────────────────────────────────────────────────── layout ──
@@ -75,6 +74,8 @@ def nav(active=""):
   </a>
   <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
+    {li('/ask/', 'Ask', 'ask')}
+    {li('/answers/', 'Answers', 'answers')}
     {li('/radar/', 'Radar', 'radar')}
     {li('/blueprints/', 'Blueprints', 'blueprints')}
     {li('/ship-it/', 'Ship It', 'shipit')}
@@ -92,14 +93,15 @@ def footer(scripts=""):
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" class="nav-logo-link"><span class="nav-logo"><span style="color:#fff;">Deploy</span><span style="color:#b91c1c;">Ready</span></span></a>
-        <p>The Pilot-to-Production Playbook &amp; Radar for enterprise AI.</p>
+        <p>Plain-English answers about AI, plus production playbooks for teams.</p>
       </div>
       <div><h4>Explore</h4><ul>
+        <li><a href="/ask/">Ask a question</a></li>
+        <li><a href="/answers/">Answers</a></li>
         <li><a href="/radar/">Deployment Radar</a></li>
         <li><a href="/blueprints/">Blueprints</a></li>
         <li><a href="/ship-it/">Ship It</a></li>
         <li><a href="/toolkits/">Toolkits</a></li>
-        <li><a href="/ask/">Ask DeployReady</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about/">About</a></li>
@@ -152,21 +154,21 @@ def hub_card(b):
 </article>"""
 
 
-def ask_card(params="", heading="Stuck Between Pilot and Production? Ask Us."):
+def ask_card(params="", heading="Got a question about AI? Ask us."):
     items = "".join(f"<li>{d}</li>" for d in ASK_DELIVERABLES)
     href = "/ask/" + (f"?{params}" if params else "")
     return f"""<div class="ask-card">
   <div class="ask-card-main">
     <span class="ask-badge">Free · Ask DeployReady</span>
     <h2 class="display">{heading}</h2>
-    <p>Send us your AI use case, stack and bottleneck. Every week we pick the most useful questions and answer them in depth, anonymised, in the Weekly Deployment Brief.</p>
+    <p>Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them, anonymised, in the Answers library.</p>
     <ul class="ask-checks">{items}</ul>
   </div>
   <div class="ask-card-price">
     <span class="ask-price-label">Cost</span>
     <strong class="ask-price">Free</strong>
     <a class="ask-btn" href="{href}">Ask your question →</a>
-    <span class="ask-fine">Anonymised · Answered in the Weekly Brief</span>
+    <span class="ask-fine">No sign-up needed</span>
   </div>
 </div>"""
 
@@ -225,7 +227,7 @@ def page_hub():
 </main>
 
 <section class="ask-section">
-  <div class="container">{ask_card("source=blueprints-hub")}</div>
+  <div class="container">{ask_card("source=blueprints-hub", "Stuck on an architecture decision? Ask us.")}</div>
 </section>
 """
     title = "AI Architecture Blueprints: Production Reference Architectures | DeployReady"
@@ -334,16 +336,17 @@ def page_detail(b):
 
 
 def page_ask():
-    options = '<option value="" disabled selected>Choose one…</option>' + "".join(f"<option>{e(o)}</option>" for o in BOTTLENECKS)
+    roles = '<option value="">Prefer not to say</option>' + "".join(f"<option>{e(o)}</option>" for o in ROLES)
     checks = "".join(f"<li>{d}</li>" for d in ASK_DELIVERABLES)
+    popular = "".join(f'<li><a href="/answers/{x}/">{e(ANS[x]["q"])}</a></li>' for x in A.HOME_FEATURED[:4])
     titles = {b["slug"]: b["title"] for b in BLUEPRINTS}
-    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Ask DeployReady",
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Ask DeployReady a question about AI",
               "url": f"{SITE}/ask/", "publisher": {"@type": "Organization", "name": "DeployReady"}}
     body = f"""<header class="page-hero ask-hero">
   <div class="container">
-    <span class="ask-badge">Free · Answered in the Weekly Brief</span>
-    <h1>Stuck Between Pilot and Production? <em>Ask DeployReady.</em></h1>
-    <p class="lede">Send us your AI use case, stack and bottleneck. Every week we pick the most useful questions and answer them in depth, anonymised, in the Weekly Deployment Brief.</p>
+    <span class="ask-badge">Free · No sign-up needed</span>
+    <h1>Got a question about AI? <em>Ask it here.</em></h1>
+    <p class="lede">Careers, studying, tools or your business: ask anything about AI. We answer the most useful questions in plain English and publish them in our free Answers library.</p>
   </div>
 </header>
 
@@ -352,42 +355,42 @@ def page_ask():
     <div class="ask-context" id="askContext" hidden></div>
     <div class="ask-grid">
       <aside class="ask-offer">
-        <div class="ask-offer-price"><strong>Free</strong><span>no payment, no sales call</span></div>
+        <div class="ask-offer-price"><strong>Free</strong><span>no sign-up needed</span></div>
         <h2>What to expect</h2>
         <ul class="ask-checks light">{checks}</ul>
         <h3>How it works</h3>
         <ol class="ask-steps">
-          <li><strong>Share your context.</strong> Use case, stack, bottleneck and your specific question.</li>
-          <li><strong>We read every question.</strong> Each week we pick the ones other teams will learn most from.</li>
-          <li><strong>Read the answer.</strong> It's published, anonymised, in the Weekly Deployment Brief.</li>
+          <li><strong>Ask your question.</strong> One or two sentences is enough.</li>
+          <li><strong>We read every question.</strong> We pick the ones that will help the most people.</li>
+          <li><strong>Read the answer.</strong> It's published, anonymised, in the Answers library and the Weekly Brief.</li>
         </ol>
+        <h3>People also read</h3>
+        <ul class="ask-popular">{popular}</ul>
       </aside>
 
       <form class="ask-form" id="askForm" novalidate>
         <h2>Ask your question</h2>
         <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off"/></label>
         <input type="hidden" name="blueprint"/><input type="hidden" name="source"/>
-        <label>Use case / industry
-          <input type="text" name="use_case" required maxlength="200" placeholder="e.g. Claims triage agent for a mid-size health insurer"/></label>
-        <label>Current stack &amp; models
-          <input type="text" name="stack" required maxlength="300" placeholder="e.g. Azure OpenAI, LangGraph, Postgres + pgvector, Salesforce"/></label>
-        <label>Primary bottleneck
-          <select name="bottleneck" required>{options}</select></label>
-        <label>Specific question
-          <textarea name="question" rows="6" required placeholder="What decision are you trying to make, and what have you tried so far?"></textarea>
+        <label>Your question about AI
+          <textarea name="question" rows="5" required placeholder="e.g. I'm a marketing manager. Which AI skills should I learn first?"></textarea>
           <span class="word-count" id="wordCount" aria-live="polite">0 / 300 words</span></label>
-        <label>Work email
-          <input type="email" name="email" required autocomplete="email" placeholder="you@company.com"/></label>
-        <label class="ask-optin"><input type="checkbox" name="subscribe"/> <span>Also send me the Weekly Deployment Brief, where answers are published. Unsubscribe anytime.</span></label>
+        <label>I'm a… <span class="opt">(optional)</span>
+          <select name="role">{roles}</select></label>
+        <label>Email <span class="opt">(optional)</span>
+          <input type="email" name="email" autocomplete="email" placeholder="you@email.com"/>
+          <span class="field-hint">Add it if you'd like us to tell you when your answer is published.</span></label>
+        <label class="ask-optin"><input type="checkbox" name="subscribe"/> <span>Also send me the free Weekly Brief: one plain-English AI email a week. Unsubscribe anytime.</span></label>
         <button class="btn-primary ask-submit" type="submit">Send my question</button>
         <p class="ask-msg" id="askMsg" role="status"></p>
         <p class="ask-disclaimer">{e(DISCLAIMER)}</p>
-        <p class="ask-privacy">By sending, you agree we may publish an anonymised version of your question and our answer. We never publish your name, email or company. Please don't include credentials, secrets or personal data.</p>
+        <p class="ask-privacy">By sending, you agree we may publish an anonymised version of your question and our answer. We never publish your name or email. Please don't include passwords or sensitive personal details.</p>
       </form>
 
       <div class="ask-done" id="askDone" hidden>
         <h2>Question received.</h2>
         <p id="askDoneText"></p>
+        <p><a href="/answers/">Browse the Answers library →</a></p>
       </div>
     </div>
   </div>
@@ -398,24 +401,164 @@ def page_ask():
     <h2>Questions</h2>
     <dl>
       <dt>Is it really free?</dt>
-      <dd>Yes. There's no payment and no sales call. We answer questions in public because one good answer helps many teams facing the same problem.</dd>
+      <dd>Yes. There's no payment and no sign-up. We answer questions in public because one good answer helps many people with the same question.</dd>
+      <dt>What can I ask?</dt>
+      <dd>Anything about AI: careers and skills, studying, choosing tools, using AI in your business, safety and privacy. We can't give personal medical, legal or financial advice.</dd>
       <dt>Will every question be answered?</dt>
-      <dd>We read every submission, but we can't answer each one individually. Each week we pick the questions other teams will learn most from. Common themes also shape our blueprints and toolkits.</dd>
-      <dt>Will my company be named?</dt>
-      <dd>No. We remove names, companies and anything identifying before publishing. If we need to clarify something, we may email you first.</dd>
-      <dt>What makes a good question?</dt>
-      <dd>A specific decision or blocker: "Should our claims agent use one model with tools, or a supervisor with workers?" works better than "Review our AI strategy."</dd>
-      <dt>Is this a substitute for an implementation partner or a compliance review?</dt>
-      <dd>No. It's general, educational guidance on architecture and approach. See the disclaimer above.</dd>
+      <dd>We read every question, but we can't answer each one individually. We answer the questions that will help the most people, and common themes shape what we write next.</dd>
+      <dt>Will my name be published?</dt>
+      <dd>No. We remove names and anything identifying before publishing. Your email is optional and only used to tell you when your answer is live, or to send the Weekly Brief if you ask for it.</dd>
     </dl>
   </div>
 </section>
 """
     scripts = (f"<script>window.DR_BLUEPRINT_TITLES={json.dumps(titles, ensure_ascii=False)};</script>\n"
                '<script src="/assets/js/ask.js" defer></script>\n')
-    title = "Ask DeployReady: Free Answers to Your AI Production Questions | DeployReady"
-    desc = "Stuck between pilot and production? Send your AI use case, stack and bottleneck. We answer the most useful questions in depth, anonymised, in the Weekly Deployment Brief. Free."
-    write("ask/index.html", head(title, desc, "/ask/", schema) + nav() + body + footer(scripts))
+    title = "Ask a Question About AI: Free, Plain-English Answers | DeployReady"
+    desc = "Ask anything about AI: careers, skills, studying, tools or your small business. We answer the most useful questions in plain English, free and with no sign-up."
+    write("ask/index.html", head(title, desc, "/ask/", schema) + nav("ask") + body + footer(scripts))
+
+
+# ──────────────────────────────────────────────────────────────── answers ──
+
+ANS = {a["slug"]: a for a in A.ANSWERS}
+
+
+def first_sentences(text, n=2):
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    return " ".join(parts[:n])
+
+
+def render_blocks(blocks):
+    out = []
+    for kind, val in blocks:
+        if kind == "h":
+            out.append(f"<h2>{e(val)}</h2>")
+        elif kind == "p":
+            out.append(f"<p>{e(val)}</p>")
+        elif kind in ("ul", "ol"):
+            out.append(f"<{kind}>" + "".join(f"<li>{e(i)}</li>" for i in val) + f"</{kind}>")
+    return "\n      ".join(out)
+
+
+def answer_card(a):
+    search = " ".join([a["q"], a["short"], a["audience"]]).lower()
+    return f"""<article class="bph-card ans-card" data-category="{e(a['audience'])}" data-search="{e(search)}">
+  <div class="bph-top"><span class="bph-cat cat-{cat_slug(a['audience'])}">{e(a['audience'])}</span></div>
+  <h2><a href="/answers/{a['slug']}/">{e(a['q'])}</a></h2>
+  <p>{e(first_sentences(a['short']))}</p>
+  <a class="bph-link" href="/answers/{a['slug']}/">Read the answer →</a>
+</article>"""
+
+
+def page_answers_hub():
+    items = A.ANSWERS
+    pills = '<button class="pill" type="button" aria-pressed="true" data-cat="All">All<span class="count">' + str(len(items)) + "</span></button>"
+    for c in A.AUDIENCES:
+        n = sum(1 for a in items if a["audience"] == c)
+        pills += f'<button class="pill" type="button" aria-pressed="false" data-cat="{e(c)}">{e(c)}<span class="count">{n}</span></button>'
+    cards = "\n".join(answer_card(a) for a in items)
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Answers",
+              "url": f"{SITE}/answers/",
+              "hasPart": [{"@type": "Article", "headline": a["q"], "url": f"{SITE}/answers/{a['slug']}/"} for a in items]}
+    body = f"""<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Answers</span>
+    <h1>Plain-English answers to <em>the AI questions people actually ask.</em></h1>
+    <p class="lede">For students, job seekers, professionals and small business owners. Practical, vendor-neutral answers you can act on today. Can't find your question? <a href="/ask/?source=answers-hub" style="color:#fca5a5;">Ask it</a>.</p>
+  </div>
+</header>
+
+<div class="radar-controls">
+  <div class="container">
+    <div class="pills" id="bpPills" role="group" aria-label="Filter by audience">{pills}</div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="bpSearch" placeholder="Search questions…" aria-label="Search answers"/>
+    </label>
+  </div>
+</div>
+
+<main class="radar-body">
+  <div class="container">
+    <div class="bph-grid" id="bpGrid" aria-live="polite">
+{cards}
+      <div class="empty" id="bpEmpty" hidden><h3>No answers match yet.</h3><p>Try a broader search, or <a href="/ask/?source=answers-search">ask your question</a> and we'll answer it.</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="ask-section">
+  <div class="container">{ask_card("source=answers-hub", "Can't find your question? Ask us.")}</div>
+</section>
+"""
+    title = "AI Questions Answered in Plain English | DeployReady Answers"
+    desc = "Plain-English answers to common AI questions for students, job seekers, professionals and small business owners: careers, skills, tools, safety and using AI at work."
+    write("answers/index.html", head(title, desc, "/answers/", schema) + nav("answers") + body
+          + footer('<script src="/assets/js/blueprints.js" defer></script>\n'))
+
+
+def page_answer(a):
+    related = "".join(f'<li><a href="/answers/{r}/">{e(ANS[r]["q"])}</a></li>' for r in a["related"])
+    aud_href = "/answers/?category=" + a["audience"].replace(" ", "+").replace("&", "%26")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": a["q"], "description": a["short"], "url": f"{SITE}/answers/{a['slug']}/",
+         "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "DeployReady"},
+         "publisher": {"@type": "Organization", "name": "DeployReady"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a["q"],
+                                             "acceptedAnswer": {"@type": "Answer", "text": a["short"]}}]}]}
+    body = f"""<header class="page-hero ans-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/answers/">Answers</a> › <a href="{aud_href}">{e(a['audience'])}</a></nav>
+    <h1>{e(a['q'])}</h1>
+    <p class="meta">Updated {e(A.UPDATED)} · DeployReady Answers</p>
+  </div>
+</header>
+
+<main class="ans-body">
+  <div class="container ans-grid">
+    <article class="ans-article">
+      <div class="ans-short"><span>Short answer</span><p>{e(a['short'])}</p></div>
+      {render_blocks(a['body'])}
+      <p class="ans-disclaimer">{e(DISCLAIMER)}</p>
+    </article>
+    <aside class="ans-side">
+      <div class="ans-ask">
+        <h3>Have a different question?</h3>
+        <p>Ask us anything about AI. It's free, and we answer the most useful questions here.</p>
+        <a class="btn-primary" href="/ask/?source=answer-{a['slug']}">Ask your question</a>
+      </div>
+      <div class="ans-related">
+        <h3>Related questions</h3>
+        <ul>{related}</ul>
+        <a href="/answers/">Browse all answers →</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="waitlist" id="brief">
+  <div class="container waitlist-grid">
+    <div>
+      <span class="eyebrow" style="color:#fca5a5;">The Weekly Brief</span>
+      <h2>One plain-English AI email a week.</h2>
+      <p>New answers, useful AI tools and what the latest AI news means for you. Free.</p>
+    </div>
+    <form class="nl-bar" data-newsletter data-source="answer" novalidate style="margin-top:0;">
+      <div class="nl-row">
+        <label class="hp" aria-hidden="true">Leave empty<input type="checkbox" class="hp" tabindex="-1" autocomplete="off"/></label>
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" autocomplete="email"/>
+        <button type="submit">Subscribe</button>
+      </div>
+      <div class="nl-msg" role="status"></div>
+      <div class="nl-note">Unsubscribe anytime.</div>
+    </form>
+  </div>
+</section>
+"""
+    title = f"{a['q']} | DeployReady Answers"
+    write(f"answers/{a['slug']}/index.html", head(title, a["short"], f"/answers/{a['slug']}/", schema, "article")
+          + nav("answers") + body + footer())
 
 
 # ──────────────────────────────────────────────────── homepage injection ──
@@ -444,18 +587,55 @@ def inject(text, name, block):
     return pat.sub(lambda m: f"{m.group(1)}\n{block}\n{m.group(3)}", text)
 
 
+def home_answers():
+    groups = [
+        ("Students & Learners", "I'm a student or learner", "Learn AI, study smarter and plan your career."),
+        ("Job Seekers & Professionals", "I'm job hunting or working", "Protect your career and use AI well at work."),
+        ("Small Business", "I run a small business", "Save time and grow with AI, without the hype."),
+    ]
+    aud = ""
+    for key, label, blurb in groups:
+        qs = [a for a in A.ANSWERS if a["audience"] == key][:2]
+        links = "".join(f'<li><a href="/answers/{a["slug"]}/">{e(a["q"])}</a></li>' for a in qs)
+        href = "/answers/?category=" + key.replace(" ", "+").replace("&", "%26")
+        aud += f"""      <div class="ha-aud">
+        <h3>{e(label)}</h3>
+        <p>{e(blurb)}</p>
+        <ul>{links}</ul>
+        <a class="ha-more" href="{href}">See all answers →</a>
+      </div>
+"""
+    cards = "".join(f"""      <a class="ha-card" href="/answers/{ANS[x]['slug']}/">
+        <span>{e(ANS[x]['audience'])}</span>
+        <h3>{e(ANS[x]['q'])}</h3>
+        <p>{e(first_sentences(ANS[x]['short'], 1))}</p>
+      </a>
+""" for x in A.HOME_FEATURED)
+    return f"""    <div class="ha-head">
+      <span class="eyebrow">Answers for you</span>
+      <h2 class="display">Real questions about AI, answered in plain English.</h2>
+    </div>
+    <div class="ha-auds">
+{aud}    </div>
+    <h3 class="ha-sub">What people are reading</h3>
+    <div class="ha-grid">
+{cards}    </div>
+    <div class="ha-foot"><a class="btn-outline" href="/answers/">Browse all {len(A.ANSWERS)} answers</a> <a class="btn-primary" href="/ask/?source=homepage-answers">Ask your own question</a></div>"""
+
+
 def update_home():
     p = ROOT / "index.html"
     t = p.read_text(encoding="utf-8")
+    t = inject(t, "ANSWERS", home_answers())
     t = inject(t, "BLUEPRINTS", "    " + home_blueprints())
     t = inject(t, "ASK", ask_card("source=homepage"))
     p.write_text(t, encoding="utf-8")
-    print("  updated index.html (blueprint preview, ask card)")
+    print("  updated index.html (answers, blueprint preview, ask card)")
 
 
 def sitemap():
-    urls = ["/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
-        "/ship-it/", "/ask/", "/toolkits/", "/about/"]
+    urls = ["/", "/answers/"] + [f"/answers/{a['slug']}/" for a in A.ANSWERS] + ["/ask/", "/radar/", "/blueprints/"] + [f"/blueprints/{b['slug']}/" for b in BLUEPRINTS] + [
+        "/ship-it/", "/toolkits/", "/about/"]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-08</lastmod></url>\n" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
 
@@ -465,7 +645,14 @@ def main():
         assert b["category"] in CATEGORIES, b["slug"]
         assert set(STAGES) <= set(b["diagram"]) and "Observability" in b["diagram"], b["slug"]
         assert len(b["use"]) == len(b["avoid"]) and len(b["failures"]) == 3, b["slug"]
+    for a in A.ANSWERS:
+        assert a["audience"] in A.AUDIENCES, a["slug"]
+        assert all(r in ANS for r in a["related"]), a["slug"]
+    assert all(x in ANS for x in A.HOME_FEATURED)
     print("Building pages…")
+    page_answers_hub()
+    for a in A.ANSWERS:
+        page_answer(a)
     page_hub()
     for b in BLUEPRINTS:
         page_detail(b)

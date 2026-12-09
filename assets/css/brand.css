@@ -390,3 +390,47 @@ tbody tr:last-child td{border-bottom:0;}
   .about-standards-grid{padding:28px 22px;}
 }
 @media(min-width:961px) and (max-width:1100px){.about-offer-grid,.about-principles-grid{grid-template-columns:1fr 1fr;}}
+
+/* ─────────── Answers ─────────── */
+.bph-cat.cat-job-seekers-professionals{background:#eef2f9;color:#1e3a6e;}
+.bph-cat.cat-students-learners{background:#ecf6ef;color:#1f5d36;}
+.bph-cat.cat-small-business{background:#fff7ed;color:#9a3412;}
+.bph-cat.cat-for-everyone{background:#f1edf9;color:#4c2a85;}
+.ans-card h2{font-size:21px;}
+.ans-hero h1{font-size:44px;max-width:860px;}
+.ans-hero .crumbs{margin-bottom:18px;}
+.ans-body{padding:48px 0 64px;}
+.ans-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start;}
+.ans-article{max-width:720px;}
+.ans-short{background:#fff;border:1px solid #ebe8e3;border-left:4px solid #b91c1c;border-radius:0 12px 12px 0;padding:22px 26px;margin-bottom:32px;}
+.ans-short span{font:700 10.5px 'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b91c1c;}
+.ans-short p{font-size:18px;color:#0f1c2e;line-height:1.7;margin-top:8px;}
+.ans-article h2{font-size:26px;color:#0f1c2e;margin:34px 0 12px;}
+.ans-article p{font-size:16.5px;color:#333;line-height:1.8;margin-bottom:14px;}
+.ans-article ul,.ans-article ol{padding-left:22px;margin-bottom:16px;display:flex;flex-direction:column;gap:8px;}
+.ans-article li{font-size:16px;color:#333;line-height:1.7;}
+.ans-article li::marker{color:#b91c1c;font-weight:700;}
+.ans-disclaimer{font-size:13px !important;color:#999 !important;font-style:italic;margin-top:32px;border-top:1px solid #ebe8e3;padding-top:16px;}
+.ans-side{position:sticky;top:92px;display:flex;flex-direction:column;gap:18px;}
+.ans-ask{background:#0f1c2e;color:#fff;border-radius:14px;padding:24px;}
+.ans-ask h3{font-size:21px;color:#fff;margin-bottom:8px;}
+.ans-ask p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:16px;}
+.ans-related{background:#fff;border:1px solid #ebe8e3;border-radius:14px;padding:22px 24px;}
+.ans-related h3{font-size:18px;color:#0f1c2e;margin-bottom:12px;}
+.ans-related ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:10px;}
+.ans-related li a{font-size:14.5px;color:#0f1c2e;text-decoration:none;line-height:1.45;}
+.ans-related li a:hover{color:#b91c1c;}
+.ans-related > a{font-size:13.5px;font-weight:600;color:#b91c1c;text-decoration:none;}
+.ask-form .opt{font-weight:400;color:#999;}
+.field-hint{font-size:12.5px;font-weight:400;color:#888;}
+.ask-popular{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;}
+.ask-popular a{font-size:14px;color:#0f1c2e;text-decoration:none;line-height:1.45;}
+.ask-popular a::before{content:'→ ';color:#b91c1c;}
+.ask-popular a:hover{text-decoration:underline;}
+@media(max-width:960px){
+  .ans-hero h1{font-size:32px;}
+  .ans-grid{grid-template-columns:1fr;gap:28px;}
+  .ans-side{position:static;}
+}
+/* seven nav links: tighten spacing on mid-size screens */
+@media(min-width:961px) and (max-width:1240px){.nav-links{gap:20px;}.nav-links a{font-size:13.5px;}}

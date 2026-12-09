@@ -1,15 +1,16 @@
 # DeployReady
 
-**The Pilot-to-Production Playbook & Radar**: an enterprise AI implementation publication and toolkit brand at `deployready.ai`. It's a static site on GitHub Pages, with one automated content pipeline.
+**Plain-English answers about AI** for students, job seekers, professionals and small business owners, plus production playbooks for teams, at `deployready.ai`. It's a static site on GitHub Pages, with one automated content pipeline.
 
 ## Structure
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: hero and newsletter, stats, 8-stage architecture, blueprints, toolkit preview, Ship It teaser, FAQ |
+| `index.html` | Homepage: ask-a-question hero, answers by audience, ask card, then the "For builders & teams" sections (stats, architecture, blueprints, toolkit, Ship It), FAQ |
+| `answers/` | Answers library + one page per answer (**generated** from `scripts/answers_data.py`) |
 | `radar/` | Deployment Radar: a filterable feed rendered from `public/data/feed.json` |
 | `blueprints/` | Blueprints hub + 6 reference architectures (**generated**) |
-| `ask/` | Ask DeployReady: free question form; selected answers go in the Weekly Brief (**generated**) |
+| `ask/` | Ask a question: free, no sign-up; email optional (**generated**). Questions arrive in the Web3Forms inbox |
 | `toolkits/` | Digital toolkit storefront |
 | `ship-it/` | Ship It: 8-decision pilot-to-production simulation (`assets/js/shipit.js`, `assets/css/shipit.css`) |
 | `assessment.html` | Redirects the retired Readiness Meter to `/ship-it/` |
@@ -33,7 +34,7 @@
 ## Blueprints and the review page
 
 ```bash
-python3 scripts/build_pages.py   # after editing scripts/blueprints_data.py
+python3 scripts/build_pages.py   # after editing scripts/answers_data.py or scripts/blueprints_data.py
 ```
 
 The toolkit banner text and link on blueprint pages (`starterKit`) live in `assets/js/config.js` and are applied at page load, so changing them needs no rebuild. Questions from `/ask/` go to `askIntakeEndpoint`, or to the Web3Forms inbox; visitors who tick the opt-in are also subscribed to the newsletter.
